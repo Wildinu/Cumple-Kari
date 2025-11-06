@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Feliz cumple Kary!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4256a",
+            "background-light": "#f8f5f6",
+            "background-dark": "#221016",
+          },
+          fontFamily: {
+            "display": ["Pacifico", "cursive"],
+            "body": ["Poppins", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-body text-zinc-900 dark:text-white">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden p-4">
+
+  <!-- Fondo sin desenfoque -->
+  <div class="absolute inset-0">
+    <div class="h-full w-full bg-cover bg-center" 
+      style='background-image: url("https://github.com/Wildinu/Cumple-Kari/blob/main/IMG_20241220_162740796.jpg?raw=true");'>
+    </div>
+    <!-- Eliminamos el blur, dejamos solo una leve sombra para contraste -->
+    <div class="absolute inset-0 bg-black/40"></div>
+  </div>
+
+  <main class="relative z-10 flex w-full max-w-sm flex-col items-center">
+    <h1 class="font-display text-center text-5xl text-white">Feliz cumple, Karina!</h1>
+    <p class="pt-4 text-center text-base text-white/90">
+      De parte de tus amigos del Comercial 6: Mariana, Alejandra, Mónica, Verónica, Marcos, Denise y Sergio
+    </p>
+
+    <div class="w-full max-w-xs pt-8 pb-6">
+      <div id="video-container" 
+        class="relative flex aspect-[9/16] w-full items-center justify-center rounded-xl bg-primary bg-cover bg-center shadow-2xl shadow-black/40 ring-4 ring-white/20 overflow-hidden"
+        style='background-image: url("https://github.com/Wildinu/Cumple-Kari/blob/main/IMG_20241220_162740796.jpg?raw=true");'>
+        
+        <!-- Botón Play -->
+        <button id="play-btn" 
+          class="absolute flex h-16 w-16 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-transform hover:scale-110">
+          <span class="material-symbols-outlined text-4xl">play_arrow</span>
+        </button>
+
+        <!-- Video oculto -->
+        <video id="birthday-video" class="hidden w-full h-full object-cover rounded-xl" controls>
+          <source src="https://raw.githubusercontent.com/Wildinu/Cumple-Kari/main/V%C3%ADdeo%20Feliz%20Cumplea%C3%B1os%20Confeti%20Fiesta%20Celebraci%C3%B3n%20Ni%C3%B1os%20Infantil%20Azul%20Naranja.mp4" type="video/mp4">
+" type="video/mp4">
+          Tu navegador no soporta videos.
+        </video>
+      </div>
+    </div>
+
+    <p class="pt-1 text-center text-sm text-white/80">Te queremos mucho 💕</p>
+  </main>
+</div>
+
+<script>
+  const playBtn = document.getElementById('play-btn');
+  const video = document.getElementById('birthday-video');
+
+  playBtn.addEventListener('click', () => {
+    playBtn.classList.add('hidden'); // Oculta el botón
+    video.classList.remove('hidden'); // Muestra el video
+    video.play(); // Reproduce automáticamente
+  });
+</script>
+
+</body>
+</html>
